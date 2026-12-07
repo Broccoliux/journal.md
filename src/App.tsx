@@ -441,16 +441,16 @@ export default function App() {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="ml-1 hidden sm:flex min-w-[175px] lg:min-w-[210px] items-center justify-between gap-2 rounded-lg border px-2.5 py-1 text-xs transition-colors hover:border-amber-500/50 cursor-pointer whitespace-nowrap"
+            className="ml-1 hidden sm:flex min-w-[140px] xl:min-w-[200px] items-center justify-between gap-2 rounded-lg border px-2.5 py-1 text-xs transition-colors hover:border-amber-500/50 cursor-pointer whitespace-nowrap"
             style={{
               borderColor: 'var(--border-subtle)',
               backgroundColor: 'var(--bg-elevated)',
               color: 'var(--text-muted)',
             }}
           >
-            <span className="flex items-center gap-2 truncate">
+            <span className="flex items-center gap-1.5 truncate">
               <Search className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Search or command…</span>
+              <span className="truncate">Search…</span>
             </span>
             <kbd
               className="shrink-0 rounded border px-1 py-0.5 font-code text-[10px]"
@@ -496,12 +496,12 @@ export default function App() {
           })}
         </div>
 
-        {/* Right Controls: Flow Timer, Save Badge, Theme, Zen, Right Rail */}
-        <div className="flex items-center gap-2">
+        {/* Right Controls: Flow Timer, Save Badge, Theme, Zen, Guide, Right Inspector */}
+        <div className="flex items-center gap-1.5">
           <FlowTimer />
 
           <span
-            className="hidden lg:inline-flex items-center gap-1 rounded-md px-2 py-1 font-code text-[11px] whitespace-nowrap shrink-0"
+            className="hidden xl:inline-flex items-center gap-1 rounded-md px-1.5 py-1 font-code text-[11px] whitespace-nowrap shrink-0"
             style={{
               color:
                 saveStatus === 'saved'
