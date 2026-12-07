@@ -96,7 +96,7 @@ export function parseMarkdownDocument(
   raw: string,
   fallbackDate: string,
 ): { frontmatter: JournalFrontmatter; body: string } {
-  const fmRegex = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
+  const fmRegex = /^---\r?\n([\s\S]*?)\r?\n---\r?\n*([\s\S]*)$/;
   const match = raw.match(fmRegex);
 
   let parsedFm: Record<string, unknown> = {};

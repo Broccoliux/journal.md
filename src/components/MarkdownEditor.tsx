@@ -312,7 +312,7 @@ export function MarkdownEditor({
     <div className="relative flex h-full flex-col">
       {/* Quick block toolbar */}
       <div
-        className="flex flex-wrap items-center gap-1 border-b px-4 py-1.5 text-xs"
+        className="flex shrink-0 flex-wrap items-center gap-1 border-b px-4 py-1.5 text-xs"
         style={{
           borderColor: 'var(--border-subtle)',
           backgroundColor: 'var(--bg-surface)',
@@ -321,7 +321,7 @@ export function MarkdownEditor({
         <button
           type="button"
           onClick={() => insertAtSelection('```ts\n\n```\n')}
-          className="flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
+          className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
           style={{ color: 'var(--text-secondary)' }}
           title="Insert fenced code block"
         >
@@ -331,7 +331,7 @@ export function MarkdownEditor({
         <button
           type="button"
           onClick={() => insertAtSelection('- [ ] ')}
-          className="flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
+          className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
           style={{ color: 'var(--text-secondary)' }}
         >
           <CheckSquare className="h-3.5 w-3.5" />
@@ -340,7 +340,7 @@ export function MarkdownEditor({
         <button
           type="button"
           onClick={() => insertAtSelection('> [!IDEA] Creative Spark\n> ')}
-          className="flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
+          className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
           style={{ color: 'var(--text-secondary)' }}
         >
           <Lightbulb className="h-3.5 w-3.5" />
@@ -349,7 +349,7 @@ export function MarkdownEditor({
         <button
           type="button"
           onClick={() => insertAtSelection('[[creative-principles]]')}
-          className="flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
+          className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
           style={{ color: 'var(--text-secondary)' }}
         >
           <Link2 className="h-3.5 w-3.5" />
@@ -358,7 +358,7 @@ export function MarkdownEditor({
         <button
           type="button"
           onClick={onOpenSketch}
-          className="flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
+          className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
           style={{ color: 'var(--text-secondary)' }}
         >
           <PenTool className="h-3.5 w-3.5" />
@@ -367,7 +367,7 @@ export function MarkdownEditor({
         <button
           type="button"
           onClick={onInsertCreativePrompt}
-          className="flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
+          className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 hover:bg-white/5 cursor-pointer"
           style={{ color: 'var(--accent-text)' }}
         >
           <Sparkles className="h-3.5 w-3.5" />
@@ -375,10 +375,10 @@ export function MarkdownEditor({
         </button>
 
         <span
-          className="ml-auto hidden lg:inline font-code text-[11px]"
+          className="ml-auto hidden 2xl:inline shrink-0 font-code text-[11px]"
           style={{ color: 'var(--text-muted)' }}
         >
-          Type <kbd className="rounded border px-1 py-0.5" style={{ borderColor: 'var(--border-subtle)' }}>/</kbd> for blocks · <kbd className="rounded border px-1 py-0.5" style={{ borderColor: 'var(--border-subtle)' }}>[[</kbd> to link
+          <kbd className="rounded border px-1 py-0.5" style={{ borderColor: 'var(--border-subtle)' }}>/</kbd> blocks · <kbd className="rounded border px-1 py-0.5" style={{ borderColor: 'var(--border-subtle)' }}>[[</kbd> link
         </span>
       </div>
 
@@ -390,7 +390,7 @@ export function MarkdownEditor({
         onKeyDown={handleKeyDown}
         spellCheck={false}
         placeholder="Write your creative dev log here… Type / for structured blocks or [[ to link notes."
-        className="h-full w-full flex-1 resize-none bg-transparent px-6 py-5 sm:px-8 font-code text-[13.5px] leading-[1.72] focus:outline-none"
+        className="min-h-0 w-full flex-1 resize-none bg-transparent px-6 py-5 font-code text-[13.5px] leading-[1.72] focus:outline-none"
         style={{ color: 'var(--text-primary)' }}
       />
 

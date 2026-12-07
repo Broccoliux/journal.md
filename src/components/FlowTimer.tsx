@@ -78,7 +78,7 @@ export function FlowTimer() {
 
   return (
     <div
-      className="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs"
+      className="flex shrink-0 items-center gap-1.5 rounded-lg border px-2 py-1 text-xs whitespace-nowrap"
       style={{
         borderColor: running ? 'var(--accent)' : 'var(--border-subtle)',
         backgroundColor: running ? 'var(--accent-soft)' : 'var(--bg-elevated)',
@@ -88,11 +88,11 @@ export function FlowTimer() {
       <button
         type="button"
         onClick={cyclePreset}
-        className="flex items-center gap-1 font-code text-[11px] transition-colors hover:opacity-80 cursor-pointer"
+        className="flex items-center gap-1 font-code text-[11px] transition-colors hover:opacity-80 cursor-pointer whitespace-nowrap"
         style={{ color: 'var(--text-secondary)' }}
       >
-        <Timer className="h-3.5 w-3.5" style={{ color: 'var(--accent-text)' }} />
-        <span className="hidden sm:inline">{PRESETS[presetIdx].label}</span>
+        <Timer className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent-text)' }} />
+        <span className="hidden lg:inline">{PRESETS[presetIdx].label}</span>
       </button>
 
       <span

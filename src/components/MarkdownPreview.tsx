@@ -58,7 +58,7 @@ export function MarkdownPreview({
   return (
     <div
       onClick={handleClick}
-      className="journal-prose h-full overflow-y-auto px-6 py-5 sm:px-8"
+      className="journal-prose h-full overflow-y-auto px-6 py-5"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

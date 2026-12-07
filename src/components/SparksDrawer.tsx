@@ -66,26 +66,42 @@ export function SparksDrawer({
           backgroundColor: 'var(--bg-elevated)',
         }}
       >
-        <div className="flex items-center gap-1">
-          {(['idea', 'snippet', 'quote', 'bug'] as SparkKind[]).map((k) => {
-            const Icon = KIND_META[k].icon;
-            const active = kind === k;
-            return (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setKind(k)}
-                className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer"
-                style={{
-                  backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
-                  color: active ? 'var(--accent-text)' : 'var(--text-muted)',
-                }}
-              >
-                <Icon className="h-3 w-3" />
-                {KIND_META[k].label}
-              </button>
-            );
-          })}
+        <div className="flex items-center justify-between gap-1">
+          <div className="flex items-center gap-1">
+            {(['idea', 'snippet', 'quote', 'bug'] as SparkKind[]).map((k) => {
+              const Icon = KIND_META[k].icon;
+              const active = kind === k;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setKind(k)}
+                  className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer"
+                  style={{
+                    backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
+                    color: active ? 'var(--accent-text)' : 'var(--text-muted)',
+                  }}
+                >
+                  <Icon className="h-3 w-3" />
+                  {KIND_META[k].label}
+                </button>
+              );
+            })}
+          </div>
+          {kind === 'snippet' && (
+            <input
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              placeholder="lang"
+              title="Code language (e.g. ts, py, glsl)"
+              className="w-12 rounded-md border px-1.5 py-0.5 text-center text-[11px] font-code focus:outline-none"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--accent-text)',
+              }}
+            />
+          )}
         </div>
 
         <textarea
@@ -106,19 +122,6 @@ export function SparksDrawer({
         />
 
         <div className="flex items-center gap-1.5">
-          {kind === 'snippet' && (
-            <input
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-              placeholder="lang"
-              className="w-14 rounded-lg border px-2 py-1 text-[11px] font-code focus:outline-none"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-primary)',
-              }}
-            />
-          )}
           <input
             value={tagsRaw}
             onChange={(e) => setTagsRaw(e.target.value)}
@@ -133,7 +136,7 @@ export function SparksDrawer({
           <button
             type="submit"
             disabled={!content.trim() || submitting}
-            className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-black disabled:opacity-40 cursor-pointer"
+            className="flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-black disabled:opacity-40 cursor-pointer"
             style={{ backgroundColor: 'var(--accent)' }}
           >
             <Plus className="h-3 w-3" />

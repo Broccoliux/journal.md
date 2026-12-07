@@ -23,12 +23,12 @@ import {
   FileCode2,
   FileText,
   Hash,
+  HelpCircle,
   Link2,
   Maximize2,
   Minimize2,
   Moon,
   PanelLeft,
-  PanelRight,
   Plus,
   RefreshCw,
   Rocket,
@@ -47,6 +47,7 @@ import { MarkdownEditor } from './components/MarkdownEditor';
 import { MarkdownPreview } from './components/MarkdownPreview';
 import { SketchModal } from './components/SketchModal';
 import { SparksDrawer } from './components/SparksDrawer';
+import { StudioGuideModal } from './components/StudioGuideModal';
 import { api } from './lib/api';
 import { CREATIVE_PROMPTS } from './lib/creativePrompts';
 
@@ -75,9 +76,10 @@ export default function App() {
   });
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [leftOpen, setLeftOpen] = useState(true);
-  const [rightOpen, setRightOpen] = useState(true);
+  const [rightOpen, setRightOpen] = useState(false);
   const [zenMode, setZenMode] = useState(false);
   const [rightTab, setRightTab] = useState<'links' | 'sparks'>('links');
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const [activeDoc, setActiveDoc] = useState<ActiveDoc>({ kind: 'entry', date: today });
   const [entries, setEntries] = useState<EntrySummary[]>([]);
@@ -425,10 +427,10 @@ export default function App() {
             >
               .md
             </div>
-            <div className="leading-tight">
+            <div className="leading-tight whitespace-nowrap">
               <span className="font-semibold tracking-tight text-sm">journal.md</span>
               <span
-                className="ml-2 hidden md:inline font-code text-[11px]"
+                className="ml-2 hidden xl:inline font-code text-[11px]"
                 style={{ color: 'var(--text-muted)' }}
               >
                 creative dev studio
@@ -439,17 +441,19 @@ export default function App() {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="ml-2 hidden sm:flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs transition-colors hover:border-amber-500/50 cursor-pointer"
+            className="ml-1 hidden sm:flex min-w-[175px] lg:min-w-[210px] items-center justify-between gap-2 rounded-lg border px-2.5 py-1 text-xs transition-colors hover:border-amber-500/50 cursor-pointer whitespace-nowrap"
             style={{
               borderColor: 'var(--border-subtle)',
               backgroundColor: 'var(--bg-elevated)',
               color: 'var(--text-muted)',
             }}
           >
-            <Search className="h-3.5 w-3.5" />
-            <span>Search or command…</span>
+            <span className="flex items-center gap-2 truncate">
+              <Search className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Search or command…</span>
+            </span>
             <kbd
-              className="rounded border px-1 py-0.5 font-code text-[10px]"
+              className="shrink-0 rounded border px-1 py-0.5 font-code text-[10px]"
               style={{ borderColor: 'var(--border-subtle)' }}
             >
               ⌘K
@@ -497,7 +501,7 @@ export default function App() {
           <FlowTimer />
 
           <span
-            className="hidden lg:inline-flex items-center gap-1 rounded-md px-2 py-1 font-code text-[11px]"
+            className="hidden lg:inline-flex items-center gap-1 rounded-md px-2 py-1 font-code text-[11px] whitespace-nowrap shrink-0"
             style={{
               color:
                 saveStatus === 'saved'
@@ -537,26 +541,91 @@ export default function App() {
             {zenMode ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </button>
 
+          <button
+            type="button"
+            onClick={() => setGuideOpen(true)}
+            className="rounded-lg p-1.5 hover:bg-white/10 cursor-pointer"
+            style={{ color: 'var(--text-secondary)' }}
+            title="Studio Guide — What everything does"
+          >
+            <HelpCircle className="h-4 w-4" />
+          </button>
+
           {!zenMode && (
-            <button
-              type="button"
-              onClick={() => setRightOpen((o) => !o)}
-              className="rounded-lg p-1.5 hover:bg-white/10 cursor-pointer"
-              style={{ color: 'var(--text-secondary)' }}
-              title="Toggle Studio & Sparks Rail"
-            >
-              <PanelRight className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  if (rightOpen && rightTab === 'sparks') {
+                    setRightOpen(false);
+                  } else {
+                    setRightTab('sparks');
+                    setRightOpen(true);
+                  }
+                }}
+                className="flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                style={{
+                  borderColor:
+                    rightOpen && rightTab === 'sparks'
+                      ? 'var(--accent)'
+                      : 'var(--border-subtle)',
+                  backgroundColor:
+                    rightOpen && rightTab === 'sparks'
+                      ? 'var(--accent-soft)'
+                      : 'var(--bg-elevated)',
+                  color:
+                    rightOpen && rightTab === 'sparks'
+                      ? 'var(--accent-text)'
+                      : 'var(--text-secondary)',
+                }}
+                title="Open Sparks Idea Inbox"
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden md:inline">Sparks</span>
+                <span className="font-code text-[10px] opacity-80">({sparks.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (rightOpen && rightTab === 'links') {
+                    setRightOpen(false);
+                  } else {
+                    setRightTab('links');
+                    setRightOpen(true);
+                  }
+                }}
+                className="flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                style={{
+                  borderColor:
+                    rightOpen && rightTab === 'links'
+                      ? 'var(--accent)'
+                      : 'var(--border-subtle)',
+                  backgroundColor:
+                    rightOpen && rightTab === 'links'
+                      ? 'var(--accent-soft)'
+                      : 'var(--bg-elevated)',
+                  color:
+                    rightOpen && rightTab === 'links'
+                      ? 'var(--accent-text)'
+                      : 'var(--text-secondary)',
+                }}
+                title="Open Studio Telemetry, Prompts & Backlinks"
+              >
+                <Link2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="hidden md:inline">Graph</span>
+              </button>
+            </div>
           )}
         </div>
       </header>
 
       {/* Main 3-Pane Studio */}
-      <div className="flex min-h-0 flex-1">
+      <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Left Navigation & Heatmap Rail */}
         {showLeft && (
           <aside
-            className="flex w-72 shrink-0 flex-col border-r overflow-y-auto p-3 space-y-4"
+            className="flex w-64 shrink-0 flex-col border-r overflow-y-auto p-2.5 space-y-3"
             style={{
               borderColor: 'var(--border-subtle)',
               backgroundColor: 'var(--bg-surface)',
@@ -619,7 +688,7 @@ export default function App() {
                       key={entry.date}
                       type="button"
                       onClick={() => switchDoc({ kind: 'entry', date: entry.date })}
-                      className="w-full rounded-xl border px-2.5 py-2 text-left transition-colors cursor-pointer"
+                      className="w-full rounded-lg border px-2.5 py-1.5 text-left transition-colors cursor-pointer"
                       style={{
                         borderColor: isActive ? 'var(--accent)' : 'transparent',
                         backgroundColor: isActive
@@ -951,9 +1020,15 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Tags & Shipped Wins Strip */}
-                <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <div className="flex flex-wrap items-center gap-1">
+                {/* Tags & Shipped Wins Rows */}
+                <div className="space-y-1.5 pt-0.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className="font-code text-[10px] uppercase tracking-wider w-14 shrink-0"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Tags
+                    </span>
                     {frontmatter.tags.map((tag) => (
                       <span
                         key={tag}
@@ -990,9 +1065,13 @@ export default function App() {
                     </form>
                   </div>
 
-                  <span className="text-xs opacity-30">|</span>
-
-                  <div className="flex flex-wrap items-center gap-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className="font-code text-[10px] uppercase tracking-wider w-14 shrink-0"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Shipped
+                    </span>
                     {(frontmatter.shipped ?? []).map((win, idx) => (
                       <span
                         key={`${win}-${idx}`}
@@ -1025,7 +1104,7 @@ export default function App() {
                         value={shippedDraft}
                         onChange={(e) => setShippedDraft(e.target.value)}
                         placeholder="+ log a win/ship…"
-                        className="w-28 bg-transparent text-[11px] focus:outline-none"
+                        className="w-32 bg-transparent text-[11px] focus:outline-none"
                         style={{ color: 'var(--text-secondary)' }}
                       />
                     </form>
@@ -1085,7 +1164,7 @@ export default function App() {
           <div className="flex min-h-0 flex-1">
             {(viewMode === 'edit' || viewMode === 'split') && (
               <div
-                className={`min-h-0 flex-1 ${
+                className={`min-h-0 min-w-0 flex-1 ${
                   viewMode === 'split' ? 'border-r' : ''
                 }`}
                 style={{ borderColor: 'var(--border-subtle)' }}
@@ -1117,7 +1196,7 @@ export default function App() {
 
             {(viewMode === 'preview' || viewMode === 'split') && (
               <div
-                className="min-h-0 flex-1 overflow-hidden"
+                className="min-h-0 min-w-0 flex-1 overflow-hidden"
                 style={{ backgroundColor: 'var(--bg-canvas)' }}
               >
                 <MarkdownPreview
@@ -1137,7 +1216,7 @@ export default function App() {
         {/* Right Studio Telemetry, Sparks & Backlinks Rail */}
         {showRight && (
           <aside
-            className="hidden xl:flex w-80 shrink-0 flex-col border-l overflow-hidden"
+            className="hidden lg:flex w-80 shrink-0 flex-col border-l overflow-hidden"
             style={{
               borderColor: 'var(--border-subtle)',
               backgroundColor: 'var(--bg-surface)',
@@ -1430,6 +1509,8 @@ export default function App() {
           insertIntoBody(`\n![Creative Sketch](${url})\n`);
         }}
       />
+
+      <StudioGuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   );
 }
